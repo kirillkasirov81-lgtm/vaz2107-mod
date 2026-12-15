@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SWS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:snowball"
+    },
+    "W": {
+      "item": "vaz2107:wheel_summer_ssr_white"
+    }
+  },
+  "result": {
+    "id": "vaz2107:wheel_winter_ssr_white",
+    "count": 1
+  }
+}

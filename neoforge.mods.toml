@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="assets/vaz2107/icon.png"
+authors="${mod_authors}"
+description='''Полноценный 4-местный ВАЗ-2107 в двух версиях (МКПП 5-ст. с 3 педалями и АКПП): запуск двигателя, дождь на лобовом стекле и дворники (ручной/авто режим), топливо, съёмные колёса, домкрат, ремонт и свет фар.'''
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="${neo_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"

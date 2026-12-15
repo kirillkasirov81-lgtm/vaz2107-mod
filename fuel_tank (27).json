@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vaz2107:block/fuel_tank"
+    },
+    "facing=east": {
+      "model": "vaz2107:block/fuel_tank",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vaz2107:block/fuel_tank",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vaz2107:block/fuel_tank",
+      "y": 270
+    }
+  }
+}
