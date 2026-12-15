@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "vaz2107:block/fuel_tank_top",
+    "front": "vaz2107:block/fuel_tank_front",
+    "side": "vaz2107:block/fuel_tank_side"
+  }
+}
