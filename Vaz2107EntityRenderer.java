@@ -69,7 +69,7 @@ public class Vaz2107EntityRenderer extends EntityRenderer<Vaz2107Entity> {
         }
 
         // Render semi-transparent car windows (windshield, rear & side glass)
-        VertexConsumer glassConsumer = buffer.getBuffer(RenderType.entityTranslucent(BODY_TEXTURE));
+        VertexConsumer glassConsumer = buffer.getBuffer(RenderType.entityTranslucentCull(BODY_TEXTURE));
         this.model.renderGlass(poseStack, glassConsumer, packedLight, OverlayTexture.NO_OVERLAY);
 
         VertexConsumer lampConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(BODY_TEXTURE));

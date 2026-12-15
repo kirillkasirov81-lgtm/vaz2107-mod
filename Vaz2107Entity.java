@@ -591,10 +591,10 @@ public class Vaz2107Entity extends Entity {
         double offsetX = (-sin * forwardOffset) + (cos * sideOffset);
         double offsetZ = (cos * forwardOffset) + (sin * sideOffset);
 
-        // Seat players low inside the cabin so head & eyes are behind the windshield, well below the roof
+        // Seat players deep inside the cabin so eyes are right behind the steering wheel & windshield
         callback.accept(passenger,
                 this.getX() + offsetX,
-                this.getY() + 0.05,
+                this.getY() - 0.25,
                 this.getZ() + offsetZ);
     }
 
@@ -1020,6 +1020,33 @@ public class Vaz2107Entity extends Entity {
     }
 
     private void tickClient() {
+        if (this.isControlledByLocalInstance()) {
+            this.lerpSteps = 0;
+            this.syncPacketPositionCodec(this.getX(), this.getY(), this.getZ());
+
+            // Drive locally on the controlling client so ServerboundMoveVehiclePacket sends the NEW position!
+            float currentSpeed = getCurrentSpeed();
+            if (!isLifted() && getLiftProgress() <= 0.0f) {
+                if (Math.abs(currentSpeed) > 0.01f && Math.abs(this.inputSideways) > 0.05f) {
+                    float dirSign = currentSpeed >= 0.0f ? 1.0f : -1.0f;
+                    float turnRate = 3.2f * Math.min(1.0f, Math.abs(currentSpeed) * 4.0f);
+                    this.setYRot(this.getYRot() - this.inputSideways * turnRate * dirSign);
+                    this.yRotO = this.getYRot();
+                }
+
+                double rad = Math.toRadians(this.getYRot());
+                double vx = -Math.sin(rad) * currentSpeed;
+                double vz = Math.cos(rad) * currentSpeed;
+                double vy = this.onGround() ? -0.04 : Math.max(this.getDeltaMovement().y - 0.08, -1.2);
+                this.setDeltaMovement(vx, vy, vz);
+                this.move(MoverType.SELF, this.getDeltaMovement());
+            }
+
+            this.wheelRotation += currentSpeed * 2.0f;
+            spawnClientEffects(currentSpeed);
+            return;
+        }
+
         if (this.lerpSteps > 0) {
             double x = this.getX() + (this.lerpX - this.getX()) / (double) this.lerpSteps;
             double y = this.getY() + (this.lerpY - this.getY()) / (double) this.lerpSteps;

@@ -366,8 +366,8 @@ public class Vaz2107EntityModel extends EntityModel<Vaz2107Entity> {
 
     public void renderGlass(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay) {
         this.glass.visible = true;
-        // Translucent light-blue auto glass (alpha = 0x4C ~ 30% opacity)
-        this.glass.render(poseStack, buffer, packedLight, packedOverlay, 0x4CCCEEFF);
+        // Crystal-clear lightly tinted auto glass (alpha = 0x2E ~ 18% opacity)
+        this.glass.render(poseStack, buffer, packedLight, packedOverlay, 0x2EBBDDFF);
         this.glass.visible = false;
     }
 

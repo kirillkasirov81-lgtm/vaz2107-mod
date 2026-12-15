@@ -38,7 +38,12 @@ public class GearboxScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // Intentionally empty: disables Minecraft 1.21.1 background blur so the road stays crystal clear!
+        // Intentionally empty: disables Minecraft 1.21.1 background darkening & blur
+    }
+
+    @Override
+    protected void renderBlurredBackground(float partialTick) {
+        // Intentionally empty: completely disables Minecraft 1.21.1 screen blur shader
     }
 
     @Override
